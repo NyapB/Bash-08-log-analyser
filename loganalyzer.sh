@@ -77,8 +77,6 @@ echo "Log Report: $log"
 echo "=============================================="
 
 main() {
-check_file "$@"
-
 total_requests
 unique_visitors
 status_codes 
