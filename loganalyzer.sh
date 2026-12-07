@@ -79,14 +79,14 @@ echo "=============================================="
 main() {
 total_requests
 unique_visitors
-status_codes 
+status_codes
 data_sent
 
 echo ""
 top_pages
 echo ""
-top_ips 
+top_ips
 echo ""
-top_404_pages 
+top_404_pages
 }
 main "$@"
