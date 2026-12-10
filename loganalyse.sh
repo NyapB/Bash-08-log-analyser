@@ -26,12 +26,12 @@ fi
 #functions
 total_requests(){
     total=$(wc -l < "$log")
-    echo "Total requests............$total"
+    echo "Total requests ............ $total"
 }
 
 unique_visitors(){
     unique=$(awk '{print $1}' "$log" | sort | uniq | wc -l)
-    echo "Unique Visitors.............$unique"
+    echo "Unique visitors ............. $unique"
 }
 
 status_codes(){
@@ -59,21 +59,21 @@ data_sent() {
 }
 
 top_pages(){
-    echo "5 top pages"
+    echo "Top 5 pages"
     awk '{print $7}' "$log"| sort | uniq -c | sort -rn | head -5
 }
 
 top_ips(){
-    echo "5 top ip pages"
+    echo "Top 5 IP pages"
     awk '{print $1}' "$log" | sort | uniq -c | sort -rn | head -5
 }
 
 top_404_pages() {
-    echo "5 top 404 pages"
+    echo "Top 5 404 pages"
     awk '$9 == 404 {print $7}' "$log" | sort | uniq -c | sort -rn | head -5
 }
 echo "=============================================="
-echo "Log Report: $log"
+echo -e "\033[1mLog report: $log\033[0m"
 echo "=============================================="
 
 main() {
