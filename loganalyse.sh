@@ -26,18 +26,18 @@ fi
 #functions
 total_requests(){
     total=$(wc -l < "$log")
-    echo "Total requests: $total"
+    echo "Total requests............$total"
 }
 
 unique_visitors(){
     unique=$(awk '{print $1}' "$log" | sort | uniq | wc -l)
-    echo "Unique Visitors : $unique"
+    echo "Unique Visitors.............$unique"
 }
 
 status_codes(){
     awk '{
-        first_digit=subtr($9, 1, 1)
-        if ( $first_digit == "2" ) {c2++}
+        first_digit=substr($9, 1, 1)
+        if ( first_digit == "2" ) {c2++}
         else if ( first_digit == "3" ) {c3++}
         else if ( first_digit == "4" ) {c4++}
         else if ( first_digit == "5" ) {c5++}
