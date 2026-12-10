@@ -70,7 +70,7 @@ top_ips(){
 
 top_404_pages() {
     echo "5 top 404 pages"
-    awk '{print $7}' "$log" | sort | uniq -c | sort -rn | head -5
+    awk '$9 == 404 {print $7}' "$log" | sort | uniq -c | sort -rn | head -5
 }
 echo "=============================================="
 echo "Log Report: $log"
