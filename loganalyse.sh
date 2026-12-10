@@ -51,12 +51,11 @@ status_codes(){
 
 data_sent() {
     awk '
-        {sum += }
+        {sum += $10}
     END {
         mb = sum / 1048576
-        printf "Data sent .......... %.1f MB", mb
-    }'
-    "$log"
+        printf "Data sent .......... %.1f MB\n", mb
+    }' "$log"
 }
 
 top_pages(){
