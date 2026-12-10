@@ -8,13 +8,13 @@ fi
 
 log="$1"
 
-if [[ ! -r "$log" ]]; then
-    echo "Error: $log is unreadable">&2
+if [[ ! -f "$log" ]]; then
+    echo "Error: $log is not a file">&2
     exit 1
 fi
 
-if [[ ! -f "$log" ]]; then
-    echo "Error: $log is not a file">&2
+if [[ ! -r "$log" ]]; then
+    echo "Error: $log is unreadable">&2
     exit 1
 fi
 
@@ -26,12 +26,12 @@ fi
 #functions
 total_requests(){
     total=$(wc -l < "$log")
-    echo "Total requests ............ $total"
+    echo "Total requests ........ $total"
 }
 
 unique_visitors(){
     unique=$(awk '{print $1}' "$log" | sort | uniq | wc -l)
-    echo "Unique visitors ............. $unique"
+    echo "Unique visitors ....... $unique"
 }
 
 status_codes(){
@@ -44,8 +44,8 @@ status_codes(){
     }
     END {
         #if the a count is empty, print 0 instead of leaving it blank
-        printf "2xx / 3xx ............. %d / %d\n", c2, c3
-        printf "4xx / 5xx ............. %d / %d\n", c4, c5
+        printf "2xx / 3xx ............. %d / %d\n", c2+0, c3+0
+        printf "4xx / 5xx ............. %d / %d\n", c4+0, c5+0
     }' "$log"
 }
 
@@ -54,7 +54,7 @@ data_sent() {
         {sum += $10}
     END {
         mb = sum / 1048576
-        printf "Data sent .......... %.1f MB\n", mb
+        printf "Data sent ............. %.1f MB\n", mb
     }' "$log"
 }
 
@@ -64,7 +64,7 @@ top_pages(){
 }
 
 top_ips(){
-    echo "Top 5 IP pages"
+    echo "Top 5 IP addresses"
     awk '{print $1}' "$log" | sort | uniq -c | sort -rn | head -5
 }
 
@@ -72,21 +72,22 @@ top_404_pages() {
     echo "Top 5 404 pages"
     awk '$9 == 404 {print $7}' "$log" | sort | uniq -c | sort -rn | head -5
 }
-echo "=============================================="
-echo -e "\033[1mLog report: $log\033[0m"
-echo "=============================================="
+echo "=========================================="
+echo "Log report: $log"
+echo "=========================================="
 
 main() {
-total_requests
-unique_visitors
-status_codes
-data_sent
+    total_requests
+    unique_visitors
+    status_codes
+    data_sent
 
-echo ""
-top_pages
-echo ""
-top_ips
-echo ""
-top_404_pages
+    echo ""
+    top_pages
+    echo ""
+    top_ips
+    echo ""
+    top_404_pages
 }
+
 main "$@"
